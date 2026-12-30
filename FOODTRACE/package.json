@@ -1,0 +1,16 @@
+{
+  "name": "foodtrace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FOODTRACE - Hệ thống truy xuất nguồn gốc thực phẩm ứng dụng Blockchain",
+  "scripts": {
+    "setup": "npm install && npm install --prefix backend && npm install --prefix blockchain && npm install --prefix frontend && npm run compile --prefix blockchain",
+    "start": "node scripts/start.js",
+    "dev": "node scripts/start.js",
+    "reset": "node scripts/reset.js",
+    "test": "npm test --prefix blockchain && npm test --prefix backend"
+  },
+  "dependencies": {
+    "embedded-postgres": "17.5.0-beta.15"
+  }
+}

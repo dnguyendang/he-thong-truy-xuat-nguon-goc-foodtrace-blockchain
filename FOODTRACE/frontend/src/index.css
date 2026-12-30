@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+}
+
+.leaflet-container {
+  font-family: inherit;
+  z-index: 0;
+  background: #dbeafe;
+}
+.leaflet-tooltip.ft-label {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #0f172a;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.leaflet-tooltip.ft-label::before { display: none; }
+.ft-marker { background: transparent; border: 0; }
+
+.ft-flow {
+  stroke-dasharray: 8 10;
+  animation: ft-dash 1.2s linear infinite;
+}
+@keyframes ft-dash { to { stroke-dashoffset: -36; } }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
