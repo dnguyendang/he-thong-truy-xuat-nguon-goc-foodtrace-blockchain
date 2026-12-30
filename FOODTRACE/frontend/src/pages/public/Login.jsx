@@ -14,6 +14,7 @@ export default function Login() {
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const { data: demo } = useApi('/auth/demo-accounts');
+  const [q, setQ] = useState('');
 
   if (user) return <Navigate to={user.role === 'ADMIN' ? '/admin' : '/app'} replace />;
 
@@ -44,8 +45,9 @@ export default function Login() {
         <Card className="w-full max-w-lg p-5">
           <div className="flex items-center gap-2 font-semibold text-slate-900"><ShieldCheck className="h-5 w-5 text-brand-600" />Tài khoản trình diễn</div>
           <p className="mt-1 text-sm text-slate-500">Bấm vào một tài khoản để đăng nhập nhanh. Mật khẩu mặc định: <b>123456</b></p>
-          <div className="mt-4 grid max-h-[60vh] gap-2 overflow-y-auto sm:grid-cols-2">
-            {(demo || []).map((d) => (
+          <Input className="mt-3" placeholder="Tìm tài khoản..." value={q} onChange={(e) => setQ(e.target.value)} />
+          <div className="mt-3 grid max-h-[55vh] gap-2 overflow-y-auto sm:grid-cols-2">
+            {(demo || []).filter((d) => `${d.username} ${d.name || 'Quản trị viên'}`.toLowerCase().includes(q.toLowerCase())).map((d) => (
               <button key={d.username} disabled={busy} onClick={() => submit(d.username, '123456')}
                 className="flex items-center gap-2.5 rounded-xl border border-slate-200 p-2.5 text-left transition hover:border-brand-400 hover:bg-brand-50">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white" style={{ background: d.type ? ENT_TYPES[d.type].color : '#0f172a' }}>{d.code || 'AD'}</span>

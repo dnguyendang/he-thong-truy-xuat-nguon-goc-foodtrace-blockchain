@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
 import { addDays, qty, today } from '../../services/format';
-import { ImageUpload } from '../../components/Common';
+import { ImageUpload, QrCard } from '../../components/Common';
 import { TxLink } from '../../components/Chain';
 import { Button, Card, Field, Input, Select, Textarea, Thumb } from '../../components/ui';
 
@@ -49,6 +49,7 @@ export function BatchCreated({ batch, onNew }) {
         <div className="text-left"><div className="font-medium">{batch.product_name}</div><div className="text-sm text-slate-500">{qty(batch.quantity, batch.unit)} đã được cộng vào kho</div></div>
       </div>
       <div className="mt-4 text-sm text-slate-500">Giao dịch Blockchain: <TxLink hash={batch.tx_hash} /></div>
+      <div className="mt-5"><QrCard code={batch.code} batch={batch} /></div>
       <div className="mt-6 flex flex-wrap justify-center gap-2">
         <Link to={`/app/ship?batch=${batch.id}`} className="inline-flex h-10 items-center rounded-lg bg-brand-600 px-4 text-sm font-medium text-white hover:bg-brand-700">Xuất lô này</Link>
         <Link to={`/app/qr?code=${batch.code}`} className="inline-flex h-10 items-center rounded-lg border border-slate-300 px-4 text-sm font-medium hover:bg-slate-50">Xem QR</Link>

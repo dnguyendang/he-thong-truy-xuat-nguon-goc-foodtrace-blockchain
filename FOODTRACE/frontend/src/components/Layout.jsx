@@ -16,6 +16,7 @@ const ADMIN_MENU = [
   ['/admin/products', 'Danh mục sản phẩm', Tags],
   ['/admin/map', 'Bản đồ doanh nghiệp', Map],
   ['/admin/batches', 'Lô hàng & thu hồi', ShieldAlert],
+  ['/admin/qr', 'Mã QR lô hàng', QrCode],
   ['/admin/blockchain', 'Lịch sử Blockchain', Blocks],
   ['/admin/settings', 'Cấu hình hệ thống', Settings],
 ];

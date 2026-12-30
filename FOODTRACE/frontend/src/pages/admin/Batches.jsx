@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { GitFork, Search, ShieldAlert } from 'lucide-react';
+import { GitFork, QrCode, Search, ShieldAlert } from 'lucide-react';
 import { useApi } from '../../hooks/useApi';
 import { date, qty } from '../../services/format';
-import { ImpactView, RecallModal } from '../../components/Common';
+import { ImpactView, QrCard, RecallModal } from '../../components/Common';
 import { Alert, Button, Card, Input, Loading, Modal, PageHeader, StatusBadge, Table, Td, Thumb } from '../../components/ui';
 
 export default function Batches() {
@@ -11,6 +11,7 @@ export default function Batches() {
   const [q, setQ] = useState('');
   const [impact, setImpact] = useState(null);
   const [recall, setRecall] = useState(null);
+  const [qr, setQr] = useState(null);
   const rows = (data || []).filter((b) => `${b.code} ${b.product_name} ${b.enterprise_name}`.toLowerCase().includes(q.toLowerCase()));
   return (
     <>
@@ -28,6 +29,7 @@ export default function Batches() {
                 <Td>{date(b.production_date)}</Td>
                 <Td><StatusBadge status={b.status} /></Td>
                 <Td className="whitespace-nowrap text-right">
+                  <Button size="sm" variant="outline" onClick={() => setQr(b)}><QrCode className="h-3.5 w-3.5" />QR</Button>{' '}
                   <Button size="sm" variant="outline" onClick={() => setImpact(b)}><GitFork className="h-3.5 w-3.5" />Truy vết xuôi</Button>{' '}
                   {!b.is_recalled && <Button size="sm" variant="danger" onClick={() => setRecall(b)}><ShieldAlert className="h-3.5 w-3.5" />Thu hồi</Button>}
                 </Td>
@@ -37,6 +39,7 @@ export default function Batches() {
         )}
       </Card>
       {impact && <Modal open wide onClose={() => setImpact(null)} title={`Phạm vi ảnh hưởng của lô ${impact.code}`}><ImpactView code={impact.code} /></Modal>}
+      {qr && <Modal open onClose={() => setQr(null)} title={`Mã QR lô ${qr.code}`}><QrCard code={qr.code} batch={qr} /></Modal>}
       {recall && <RecallModal batch={recall} onClose={() => setRecall(null)} onDone={reload} />}
     </>
   );

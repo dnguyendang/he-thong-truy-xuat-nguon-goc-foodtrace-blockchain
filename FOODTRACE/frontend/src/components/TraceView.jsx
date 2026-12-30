@@ -5,7 +5,9 @@ import { BRANCH_COLORS, ENT_TYPES, date, dateTime, img, qty } from '../services/
 import TraceTree, { intermediaries } from './TraceTree';
 import VietnamMap from './VietnamMap';
 import { Timeline, TxLink, VerifyPanel } from './Chain';
-import { Alert, Badge, Card, CardHeader, Select, StatusBadge, Thumb, cn } from './ui';
+import { QrCard } from './Common';
+import { useApi } from '../hooks/useApi';
+import { Alert, Badge, Card, CardHeader, Modal, Select, StatusBadge, Thumb, cn } from './ui';
 
 function Ingredient({ node, color, depth = 0 }) {
   const [open, setOpen] = useState(false);
@@ -43,6 +45,23 @@ function Ingredient({ node, color, depth = 0 }) {
           <Link to={`/trace/${node.code}`} className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-brand-700 hover:underline">Xem riêng lô {node.code}<ArrowRight className="h-3 w-3" /></Link>
         </div>
       )}
+    </div>
+  );
+}
+
+function BatchQr({ code }) {
+  const { data } = useApi(`/public/trace/${encodeURIComponent(code)}/qr`);
+  const [open, setOpen] = useState(false);
+  if (!data) return null;
+  return (
+    <div className="flex items-center gap-3 border-t border-slate-100 bg-white p-3">
+      <button onClick={() => setOpen(true)} title="Phóng to mã QR"><img src={data.image} alt={`Mã QR lô ${code}`} className="h-24 w-24 rounded-lg border border-slate-200" /></button>
+      <div className="text-xs text-slate-500">
+        <div className="font-semibold text-slate-800">Mã QR lô {code}</div>
+        <p className="mt-0.5">Quét bằng điện thoại để mở trang này.</p>
+        <button onClick={() => setOpen(true)} className="mt-1 font-medium text-brand-700 hover:underline">Phóng to / tải về</button>
+      </div>
+      {open && <Modal open onClose={() => setOpen(false)} title={`Mã QR lô ${code}`}><QrCard code={code} /></Modal>}
     </div>
   );
 }
@@ -90,7 +109,10 @@ export default function TraceView({ data }) {
 
       <Card id="info" className="scroll-mt-16 overflow-hidden">
         <div className="grid md:grid-cols-[280px_1fr]">
-          <img src={img(batch.display_image)} alt={batch.product_name} className="h-56 w-full object-cover md:h-full" />
+          <div className="flex flex-col bg-slate-50">
+            <img src={img(batch.display_image)} alt={batch.product_name} className="h-44 w-full flex-1 object-cover" />
+            <BatchQr code={batch.code} />
+          </div>
           <div className="p-6">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-md bg-slate-900 px-2 py-0.5 font-mono text-sm font-semibold text-white">Lô {batch.code}</span>

@@ -2,17 +2,27 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Blocks, GitBranch, MapPinned, QrCode, ScanLine, Search } from 'lucide-react';
 import { useApi } from '../../hooks/useApi';
-import { qty } from '../../services/format';
 import PublicHeader from './PublicHeader';
 import QrScanner, { parseCode } from '../../components/QrScanner';
-import { Button, Card, Thumb } from '../../components/ui';
+import { QrLabel } from '../../components/QrGallery';
+import { Button } from '../../components/ui';
 
 export default function Home() {
   const nav = useNavigate();
   const [code, setCode] = useState('');
   const [scan, setScan] = useState(false);
-  const { data: samples } = useApi('/public/samples');
+  const { data: catalog } = useApi('/public/qr');
   const { data: chain } = useApi('/public/chain');
+  const longCodes = ['B116', 'B403'];
+  const byCode = new Map((catalog?.batches || []).map((b) => [b.code, b]));
+  const featured = longCodes.map((c) => byCode.get(c)).filter(Boolean);
+  const seen = new Set(featured.map((b) => b.product_name));
+  for (const b of catalog?.batches || []) {
+    if (featured.length < 8 && !seen.has(b.product_name) && !longCodes.includes(b.code)) {
+      seen.add(b.product_name);
+      featured.push(b);
+    }
+  }
   const go = (c) => c && nav(`/trace/${encodeURIComponent(parseCode(c))}`);
 
   return (
@@ -35,20 +45,15 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-12">
-        <h2 className="mb-4 text-lg font-semibold text-slate-900">Lô hàng mẫu để trải nghiệm</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {(samples || []).map((s) => (
-            <Link key={s.code} to={`/trace/${s.code}`}>
-              <Card className="flex items-center gap-3 p-4 transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md">
-                <Thumb src={s.image} className="h-14 w-14" />
-                <div className="min-w-0">
-                  <div className="font-semibold text-slate-900">{s.product_name}</div>
-                  <div className="text-sm text-slate-500"><span className="font-mono font-semibold text-brand-700">{s.code}</span> · {qty(s.quantity, s.unit)}</div>
-                  <div className="truncate text-xs text-slate-400">{s.enterprise_name}</div>
-                </div>
-              </Card>
-            </Link>
-          ))}
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-semibold text-slate-900">Quét thử mã QR của lô hàng</h2>
+            <p className="text-sm text-slate-500">Hai lô B116 và B403 có chuỗi cung ứng dài, nhiều mắt xích. Dùng camera điện thoại cùng mạng Wi-Fi để quét, hoặc bấm Mở để xem ngay.</p>
+          </div>
+          {catalog && <Link to="/qr" className="text-sm font-medium text-brand-700 hover:underline">Xem tất cả {catalog.batches.length} mã QR →</Link>}
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {featured.map((b) => <QrLabel key={b.id} batch={b} baseUrl={catalog.baseUrl} />)}
         </div>
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

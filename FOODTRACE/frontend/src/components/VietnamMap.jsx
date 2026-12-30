@@ -26,7 +26,7 @@ function markerIcon(e, active) {
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
     popupAnchor: [0, -size / 2],
-    html: `<div style="width:${size}px;height:${size}px;border-radius:999px;background:${c};border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);color:#fff;font:700 10px/1 sans-serif;display:flex;align-items:center;justify-content:center;opacity:${e.is_active === false ? 0.45 : 1}">${e.code}</div>`,
+    html: `<div style="width:${size}px;height:${size}px;border-radius:999px;background:${c};border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);color:#fff;font:700 ${e.code.length > 2 ? 8 : 10}px/1 sans-serif;display:flex;align-items:center;justify-content:center;opacity:${e.is_active === false ? 0.45 : 1}">${e.code}</div>`,
   });
 }
 

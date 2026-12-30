@@ -5,6 +5,8 @@ import { Loading } from './components/ui';
 import Home from './pages/public/Home';
 import Login from './pages/public/Login';
 import TracePage from './pages/public/TracePage';
+import QrPage from './pages/public/QrPage';
+import AdminQrCodes from './pages/admin/QrCodes';
 import AdminDashboard from './pages/admin/Dashboard';
 import Enterprises from './pages/admin/Enterprises';
 import Users from './pages/admin/Users';
@@ -37,6 +39,7 @@ export default function App() {
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
       <Route path="/trace/:code" element={<TracePage />} />
+      <Route path="/qr" element={<QrPage />} />
       <Route path="/admin" element={<Guard role="ADMIN" />}>
         <Route index element={<AdminDashboard />} />
         <Route path="enterprises" element={<Enterprises />} />
@@ -44,6 +47,7 @@ export default function App() {
         <Route path="products" element={<Products />} />
         <Route path="map" element={<EnterpriseMap />} />
         <Route path="batches" element={<AdminBatches />} />
+        <Route path="qr" element={<AdminQrCodes />} />
         <Route path="blockchain" element={<Blockchain />} />
         <Route path="settings" element={<Settings />} />
       </Route>

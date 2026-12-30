@@ -10,6 +10,7 @@ const trace = require('../controllers/traceController');
 router.post('/auth/login', auth.login);
 router.get('/auth/demo-accounts', auth.demoAccounts);
 router.get('/public/samples', trace.samples);
+router.get('/public/qr', trace.qrCatalog);
 router.get('/public/trace/:code', trace.trace);
 router.get('/public/trace/:code/verify', trace.verify);
 router.get('/public/trace/:code/qr', trace.qr);

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, PackageCheck, X } from 'lucide-react';
+import { Check, PackageCheck, QrCode, X } from 'lucide-react';
 import { useApi } from '../../hooks/useApi';
 import { post } from '../../services/api';
 import { qty } from '../../services/format';
@@ -73,7 +73,12 @@ export default function Receive() {
         {list.map((s) => (
           <ShipmentCard key={s.id} s={s}>
             <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
-              {s.items.map((i) => <Link key={i.id} to={`/app/trace?code=${i.batch_code}`} className="text-xs font-medium text-brand-700 hover:underline">Xem nguồn gốc {i.batch_code}</Link>)}
+              {s.items.map((i) => (
+                <span key={i.id} className="flex gap-2 text-xs font-medium">
+                  <Link to={`/app/trace?code=${i.batch_code}`} className="text-brand-700 hover:underline">Xem nguồn gốc {i.batch_code}</Link>
+                  {s.status === 'ACCEPTED' && <Link to={`/app/qr?code=${i.batch_code}`} className="inline-flex items-center gap-1 text-slate-600 hover:underline"><QrCode className="h-3.5 w-3.5" />Mã QR</Link>}
+                </span>
+              ))}
               {s.status === 'PENDING' && (
                 <div className="ml-auto flex gap-2">
                   <Button variant="danger" onClick={() => setModal({ t: 'reject', s })}><X className="h-4 w-4" />Từ chối</Button>

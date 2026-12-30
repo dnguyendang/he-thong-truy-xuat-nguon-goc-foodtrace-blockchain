@@ -15,7 +15,18 @@ exports.samples = wrap(async (req, res) => {
   res.json(await db.many(`SELECT b.code, b.product_name, b.quantity, b.unit, e.name AS enterprise_name,
     COALESCE(NULLIF(b.image_url,''), p.image_url) AS image
     FROM batches b JOIN enterprises e ON e.id=b.enterprise_id JOIN products p ON p.id=b.product_id
-    ORDER BY (b.kind='PROCESSED') DESC, b.created_at DESC LIMIT 6`));
+    ORDER BY (b.kind='PROCESSED') DESC, (SELECT COUNT(*) FROM batch_inputs bi WHERE bi.output_batch_id=b.id) DESC, b.created_at DESC LIMIT 8`));
+});
+
+exports.qrCatalog = wrap(async (req, res) => {
+  const { effective_base_url } = await system.getSettings();
+  const rows = await db.many(`SELECT b.id, b.code, b.product_name, b.quantity, b.unit, b.kind, b.production_date, b.expiry_date, b.is_recalled,
+    p.category, e.name AS enterprise_name, e.code AS enterprise_code, e.province,
+    COALESCE(NULLIF(b.image_url,''), p.image_url) AS image,
+    (SELECT COUNT(*) FROM batch_inputs bi WHERE bi.output_batch_id=b.id)::int AS input_count
+    FROM batches b JOIN enterprises e ON e.id=b.enterprise_id JOIN products p ON p.id=b.product_id
+    ORDER BY (b.kind='PROCESSED') DESC, input_count DESC, b.created_at DESC`);
+  res.json({ baseUrl: effective_base_url, batches: await supply.withStatus(rows) });
 });
 
 exports.recall = wrap(async (req, res) => res.json(await supply.recordBatchNote(req.user, req.params.id, 'RECALLED', req.body)));

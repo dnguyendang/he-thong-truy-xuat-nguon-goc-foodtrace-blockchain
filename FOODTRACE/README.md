@@ -48,8 +48,17 @@ Mật khẩu chung: `123456`. Trang đăng nhập có sẵn danh sách để b�
 | b1 | Công ty suất ăn |
 | c1, c2 | Trường học |
 | d1 | Công ty phân phối |
+| a8 – a21 | Các trang trại, hợp tác xã trên cả nước |
+| p1 – p9 | Nhà máy, cơ sở chế biến |
+| b2 – b4 | Công ty suất ăn miền Trung, miền Nam, Hải Phòng |
+| c3 – c8 | Các trường học |
+| d2 – d7 | Tổng kho, phân phối và siêu thị |
 
 Lô mẫu chính: **B111** (Suất ăn học sinh) → http://localhost:5173/trace/B111
+
+Chuỗi dài nhiều mắt xích: **B116** (bún chả cá tra sốt tiêu, từ Gia Lai và Cần Thơ ra Hà Nội) → http://localhost:5173/trace/B116 ; **B403** (mì xào thập cẩm, từ miền Nam và Đà Lạt qua các kho miền Trung tới Hải Phòng) → http://localhost:5173/trace/B403
+
+Toàn bộ mã QR để quét thử: http://localhost:5173/qr
 
 ## Chức năng
 
