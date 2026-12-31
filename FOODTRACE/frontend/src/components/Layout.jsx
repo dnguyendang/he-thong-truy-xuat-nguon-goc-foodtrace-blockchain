@@ -65,30 +65,30 @@ export default function Layout() {
   const root = isAdmin ? '/admin' : '/app';
 
   return (
-    <div className="min-h-screen lg:pl-64">
+    <div className="min-h-screen bg-paper lg:pl-64">
       {open && <div className="fixed inset-0 z-30 bg-slate-900/40 lg:hidden" onClick={() => setOpen(false)} />}
       <aside className={cn('no-print fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-brand-950 transition-transform lg:translate-x-0', open ? 'translate-x-0' : '-translate-x-full')}>
-        <div className="flex items-center justify-between px-5 py-5">
+        <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
           <Logo light />
           <button className="text-white lg:hidden" onClick={() => setOpen(false)} aria-label="Đóng menu"><X className="h-5 w-5" /></button>
         </div>
-        <div className="mx-4 mb-3 rounded-xl bg-white/5 px-3 py-2.5">
-          <div className="text-[11px] uppercase tracking-wider text-brand-300">{isAdmin ? 'Quản trị hệ thống' : `Doanh nghiệp ${user.enterprise.code}`}</div>
+        <div className="mx-4 my-4 border-l-2 border-gold-400 bg-white/5 px-3 py-2.5">
+          <div className="text-[10px] uppercase tracking-[0.14em] text-gold-400">{isAdmin ? 'Quản trị hệ thống' : `Doanh nghiệp ${user.enterprise.code}`}</div>
           <div className="truncate text-sm font-medium text-white">{isAdmin ? user.full_name : user.enterprise.name}</div>
         </div>
         <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 pb-4">
           {menu.map(([to, label, Icon]) => (
             <NavLink key={to} to={to} end={to === root} onClick={() => setOpen(false)}
-              className={({ isActive }) => cn('flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition', isActive ? 'bg-brand-600 text-white' : 'text-brand-100/80 hover:bg-white/10 hover:text-white')}>
+              className={({ isActive }) => cn('flex items-center gap-3 rounded-md border-l-2 px-3 py-2.5 text-sm font-medium transition', isActive ? 'border-gold-400 bg-white/10 text-white' : 'border-transparent text-brand-100/75 hover:bg-white/5 hover:text-white')}>
               <Icon className="h-[18px] w-[18px]" />{label}
             </NavLink>
           ))}
         </nav>
         <div className="border-t border-white/10 p-3">
-          <NavLink to="/" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-brand-100/80 hover:bg-white/10"><ClipboardList className="h-4 w-4" />Trang tra cứu công khai</NavLink>
+          <NavLink to="/" className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-brand-100/75 hover:bg-white/5 hover:text-white"><ClipboardList className="h-4 w-4" />Cổng tra cứu công khai</NavLink>
         </div>
       </aside>
-      <header className="no-print sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-6">
+      <header className="no-print sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-stone-200 bg-white px-4 sm:px-6">
         <button className="lg:hidden" onClick={() => setOpen(true)} aria-label="Mở menu"><Menu className="h-6 w-6" /></button>
         <div className="flex min-w-0 flex-1 items-center gap-2 text-sm text-slate-500">
           <Boxes className="hidden h-4 w-4 sm:block" />

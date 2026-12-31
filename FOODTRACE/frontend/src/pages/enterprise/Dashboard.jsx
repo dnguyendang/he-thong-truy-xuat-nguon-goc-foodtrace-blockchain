@@ -28,7 +28,7 @@ export default function Dashboard() {
       )}
       <div className="mb-6 flex flex-wrap gap-2">
         {actions.map(([to, l, Icon]) => (
-          <Link key={to} to={to} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium shadow-sm hover:border-brand-400 hover:text-brand-700"><Icon className="h-4 w-4 text-brand-600" />{l}</Link>
+          <Link key={to} to={to} className="inline-flex items-center gap-2 rounded-md border border-stone-200 bg-white px-4 py-2.5 text-sm font-medium shadow-sm hover:border-brand-400 hover:text-brand-800"><Icon className="h-4 w-4 text-brand-700" />{l}</Link>
         ))}
       </div>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

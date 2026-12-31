@@ -7,12 +7,12 @@ import { BATCH_STATUS, ENT_TYPES, SHIP_STATUS, img } from '../services/format';
 export const cn = (...a) => twMerge(clsx(a));
 
 const variants = {
-  default: 'bg-brand-600 text-white hover:bg-brand-700 shadow-sm',
-  outline: 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
-  secondary: 'bg-slate-100 text-slate-800 hover:bg-slate-200',
-  ghost: 'text-slate-600 hover:bg-slate-100',
-  destructive: 'bg-red-600 text-white hover:bg-red-700 shadow-sm',
-  danger: 'border border-red-200 bg-white text-red-600 hover:bg-red-50',
+  default: 'bg-brand-700 text-white hover:bg-brand-800 shadow-sm',
+  outline: 'border border-stone-300 bg-white text-slate-700 hover:bg-stone-50',
+  secondary: 'bg-stone-100 text-slate-800 hover:bg-stone-200',
+  ghost: 'text-slate-600 hover:bg-stone-100',
+  destructive: 'bg-red-700 text-white hover:bg-red-800 shadow-sm',
+  danger: 'border border-red-200 bg-white text-red-700 hover:bg-red-50',
 };
 const sizes = { sm: 'h-8 px-3 text-xs', md: 'h-10 px-4 text-sm', lg: 'h-12 px-6 text-base', icon: 'h-9 w-9' };
 
@@ -21,7 +21,7 @@ export function Button({ variant = 'default', size = 'md', loading, className, c
     <button
       type="button"
       disabled={disabled || loading}
-      className={cn('inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-50', variants[variant], sizes[size], className)}
+      className={cn('inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium tracking-wide transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-50', variants[variant], sizes[size], className)}
       {...p}
     >
       {loading && <Loader2 className="h-4 w-4 animate-spin" />}
@@ -30,7 +30,7 @@ export function Button({ variant = 'default', size = 'md', loading, className, c
   );
 }
 
-const fieldCls = 'w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 disabled:bg-slate-100';
+const fieldCls = 'w-full rounded-md border border-stone-300 bg-white px-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15 disabled:bg-stone-100';
 export const Input = ({ className, ...p }) => <input className={cn(fieldCls, 'h-10', className)} {...p} />;
 export const Textarea = ({ className, ...p }) => <textarea rows={3} className={cn(fieldCls, 'py-2', className)} {...p} />;
 export const Select = ({ className, children, ...p }) => <select className={cn(fieldCls, 'h-10', className)} {...p}>{children}</select>;
@@ -46,15 +46,15 @@ export function Field({ label, hint, required, children, className }) {
 }
 
 export function Card({ className, children, ...p }) {
-  return <div className={cn('rounded-2xl border border-slate-200 bg-white shadow-sm', className)} {...p}>{children}</div>;
+  return <div className={cn('rounded-lg border border-stone-200 bg-white shadow-card', className)} {...p}>{children}</div>;
 }
 export function CardHeader({ title, desc, action, icon: Icon }) {
   return (
     <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 px-5 py-4">
       <div className="flex items-start gap-3">
-        {Icon && <span className="rounded-lg bg-brand-50 p-2 text-brand-700"><Icon className="h-5 w-5" /></span>}
+        {Icon && <span className="rounded-md border border-brand-100 bg-brand-50 p-2 text-brand-800"><Icon className="h-5 w-5" /></span>}
         <div>
-          <h2 className="font-semibold text-slate-900">{title}</h2>
+          <h2 className="font-semibold tracking-tight text-slate-900">{title}</h2>
           {desc && <p className="mt-0.5 text-sm text-slate-500">{desc}</p>}
         </div>
       </div>
@@ -74,7 +74,7 @@ export function PageHeader({ title, desc, action }) {
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">{title}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-[1.7rem]">{title}</h1>
         {desc && <p className="mt-1 text-sm text-slate-500">{desc}</p>}
       </div>
       {action}
@@ -85,9 +85,9 @@ export function PageHeader({ title, desc, action }) {
 export function Stat({ icon: Icon, label, value, tone = 'bg-brand-50 text-brand-700' }) {
   return (
     <Card className="flex items-center gap-4 p-5">
-      <span className={cn('rounded-xl p-3', tone)}><Icon className="h-6 w-6" /></span>
+      <span className={cn('rounded-md p-3', tone)}><Icon className="h-6 w-6" /></span>
       <div>
-        <div className="text-2xl font-bold text-slate-900">{value}</div>
+        <div className="text-2xl font-semibold text-ink">{value}</div>
         <div className="text-sm text-slate-500">{label}</div>
       </div>
     </Card>
@@ -118,7 +118,7 @@ export function Alert({ tone = 'info', title, children, className }) {
   }[tone];
   const Icon = t[1];
   return (
-    <div className={cn('flex gap-3 rounded-xl border px-4 py-3 text-sm', t[0], className)}>
+    <div className={cn('flex gap-3 rounded-md border px-4 py-3 text-sm', t[0], className)}>
       <Icon className="mt-0.5 h-4 w-4 shrink-0" />
       <div className="min-w-0">{title && <div className="font-semibold">{title}</div>}{children}</div>
     </div>
@@ -129,7 +129,7 @@ export function Table({ head, children }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm">
-        <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+        <thead className="bg-stone-50 text-[11px] uppercase tracking-[0.08em] text-slate-500">
           <tr>{head.map((h, i) => <th key={i} className="whitespace-nowrap px-4 py-3 font-semibold">{h}</th>)}</tr>
         </thead>
         <tbody className="divide-y divide-slate-100">{children}</tbody>
@@ -149,7 +149,7 @@ export function Modal({ open, onClose, title, children, footer, wide }) {
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div role="dialog" aria-modal="true" className={cn('flex max-h-[92vh] w-full flex-col rounded-2xl bg-white shadow-2xl', wide ? 'max-w-4xl' : 'max-w-lg')}>
+      <div role="dialog" aria-modal="true" className={cn('flex max-h-[92vh] w-full flex-col rounded-lg bg-white shadow-2xl', wide ? 'max-w-4xl' : 'max-w-lg')}>
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
           <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
           <button onClick={onClose} aria-label="Đóng" className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"><X className="h-5 w-5" /></button>
@@ -163,10 +163,10 @@ export function Modal({ open, onClose, title, children, footer, wide }) {
 
 export function Tabs({ tabs, value, onChange }) {
   return (
-    <div className="inline-flex flex-wrap gap-1 rounded-xl bg-slate-100 p-1">
+    <div className="inline-flex flex-wrap gap-1 rounded-md bg-stone-100 p-1">
       {tabs.map((t) => (
         <button key={t.value} onClick={() => onChange(t.value)}
-          className={cn('rounded-lg px-3 py-1.5 text-sm font-medium transition', value === t.value ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800')}>
+          className={cn('rounded px-3 py-1.5 text-sm font-medium transition', value === t.value ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800')}>
           {t.label}
         </button>
       ))}
@@ -175,7 +175,7 @@ export function Tabs({ tabs, value, onChange }) {
 }
 
 export const Thumb = ({ src, className }) => (
-  <img src={img(src)} alt="" className={cn('h-11 w-11 shrink-0 rounded-lg border border-slate-200 object-cover', className)} />
+  <img src={img(src)} alt="" className={cn('h-11 w-11 shrink-0 rounded-md border border-stone-200 object-cover', className)} />
 );
 
 const ToastContext = createContext(() => {});

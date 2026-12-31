@@ -5,7 +5,7 @@ import { useAuth } from '../../hooks/useAuth';
 import { useApi } from '../../hooks/useApi';
 import { ENT_TYPES } from '../../services/format';
 import { Logo } from '../../components/Common';
-import { Alert, Button, Card, Field, Input } from '../../components/ui';
+import { Alert, Button, Field, Input } from '../../components/ui';
 
 export default function Login() {
   const { user, login } = useAuth();
@@ -27,38 +27,41 @@ export default function Login() {
   };
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
-      <div className="flex items-center justify-center bg-white p-6">
+    <div className="grid min-h-screen lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="flex items-center justify-center bg-paper p-6">
         <div className="w-full max-w-sm">
           <Link to="/"><Logo /></Link>
-          <h1 className="mt-10 text-2xl font-bold text-slate-900">Đăng nhập hệ thống</h1>
-          <p className="mt-1 text-sm text-slate-500">Dành cho quản trị viên và các doanh nghiệp trong chuỗi cung ứng.</p>
+          <p className="mt-10 text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">Khu vực nội bộ</p>
+          <h1 className="mt-2 text-3xl font-semibold text-ink">Đăng nhập hệ thống</h1>
+          <p className="mt-2 text-sm leading-6 text-slate-600">Dành cho quản trị viên và các doanh nghiệp đã được cấp tài khoản trong chuỗi cung ứng.</p>
           <form className="mt-6 space-y-4" onSubmit={(e) => { e.preventDefault(); submit(); }}>
             {err && <Alert tone="danger">{err}</Alert>}
             <Field label="Tên đăng nhập"><Input autoFocus autoComplete="username" value={f.username} onChange={(e) => setF({ ...f, username: e.target.value })} /></Field>
             <Field label="Mật khẩu"><Input type="password" autoComplete="current-password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /></Field>
             <Button type="submit" className="w-full" loading={busy}>Đăng nhập</Button>
           </form>
+          <Link to="/" className="mt-6 inline-block text-sm text-brand-800 hover:underline">Về cổng tra cứu công khai</Link>
         </div>
       </div>
-      <div className="flex items-center justify-center bg-brand-950 p-6">
-        <Card className="w-full max-w-lg p-5">
-          <div className="flex items-center gap-2 font-semibold text-slate-900"><ShieldCheck className="h-5 w-5 text-brand-600" />Tài khoản trình diễn</div>
-          <p className="mt-1 text-sm text-slate-500">Bấm vào một tài khoản để đăng nhập nhanh. Mật khẩu mặc định: <b>123456</b></p>
-          <Input className="mt-3" placeholder="Tìm tài khoản..." value={q} onChange={(e) => setQ(e.target.value)} />
-          <div className="mt-3 grid max-h-[55vh] gap-2 overflow-y-auto sm:grid-cols-2">
+      <div className="bg-brand-950 p-6 text-white lg:p-10">
+        <div className="mx-auto flex h-full max-w-xl flex-col justify-center">
+          <div className="flex items-center gap-2 text-gold-400"><ShieldCheck className="h-5 w-5" /><span className="text-xs font-semibold uppercase tracking-[0.16em]">Tài khoản trình diễn</span></div>
+          <h2 className="mt-3 text-2xl font-semibold">Chọn đơn vị để vào hệ thống</h2>
+          <p className="mt-2 text-sm leading-6 text-brand-100/75">Bấm vào một tài khoản để đăng nhập nhanh. Mật khẩu mặc định là 123456.</p>
+          <Input className="mt-5 border-white/10 bg-white text-ink" placeholder="Tìm tài khoản..." value={q} onChange={(e) => setQ(e.target.value)} />
+          <div className="mt-4 grid max-h-[58vh] gap-2 overflow-y-auto sm:grid-cols-2">
             {(demo || []).filter((d) => `${d.username} ${d.name || 'Quản trị viên'}`.toLowerCase().includes(q.toLowerCase())).map((d) => (
               <button key={d.username} disabled={busy} onClick={() => submit(d.username, '123456')}
-                className="flex items-center gap-2.5 rounded-xl border border-slate-200 p-2.5 text-left transition hover:border-brand-400 hover:bg-brand-50">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white" style={{ background: d.type ? ENT_TYPES[d.type].color : '#0f172a' }}>{d.code || 'AD'}</span>
+                className="flex items-center gap-2.5 rounded-md border border-white/10 bg-white/5 p-2.5 text-left transition hover:border-gold-400/60 hover:bg-white/10">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm text-[11px] font-bold text-white" style={{ background: d.type ? ENT_TYPES[d.type].color : '#9a7b3c' }}>{d.code || 'AD'}</span>
                 <span className="min-w-0">
-                  <span className="block truncate text-sm font-medium text-slate-800">{d.name || 'Quản trị viên'}</span>
-                  <span className="block text-xs text-slate-500">{d.username}{d.type && ` · ${ENT_TYPES[d.type].label}`}</span>
+                  <span className="block truncate text-sm font-medium text-white">{d.name || 'Quản trị viên'}</span>
+                  <span className="block text-xs text-brand-100/70">{d.username}{d.type && ` · ${ENT_TYPES[d.type].label}`}</span>
                 </span>
               </button>
             ))}
           </div>
-        </Card>
+        </div>
       </div>
     </div>
   );

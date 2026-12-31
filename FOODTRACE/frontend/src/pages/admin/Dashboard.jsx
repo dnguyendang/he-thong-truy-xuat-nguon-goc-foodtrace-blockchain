@@ -43,7 +43,7 @@ export default function Dashboard() {
                 <XAxis dataKey="category" tick={{ fontSize: 11 }} interval={0} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Bar dataKey="count" name="Số lô" fill="#059669" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="count" name="Số lô" fill="#1f5c40" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

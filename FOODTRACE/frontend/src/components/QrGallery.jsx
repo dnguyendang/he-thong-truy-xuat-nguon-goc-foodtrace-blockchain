@@ -29,6 +29,10 @@ export function QrLabel({ batch, baseUrl }) {
   };
   return (
     <Card className="flex break-inside-avoid flex-col items-center p-4 text-center">
+      <div className="mb-3 flex w-full items-center justify-between border-b border-stone-100 pb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-700">
+        <span>Nhãn lô hàng</span>
+        <span>FOODTRACE</span>
+      </div>
       <div className="flex w-full items-center gap-2.5 text-left">
         <Thumb src={batch.image || batch.display_image} className="h-10 w-10" />
         <div className="min-w-0">
@@ -36,14 +40,14 @@ export function QrLabel({ batch, baseUrl }) {
           <div className="truncate text-xs text-slate-500">{batch.enterprise_name}</div>
         </div>
       </div>
-      <div className="mt-3 rounded-xl border-2 border-brand-700 p-1.5">
+      <div className="mt-3 border border-brand-800 p-1.5">
         <QrImage url={url} size={150} />
       </div>
-      <div className="mt-2 font-mono text-base font-bold text-slate-900">{batch.code}</div>
+      <div className="mt-2 font-mono text-base font-bold tracking-wide text-ink">{batch.code}</div>
       <div className="text-xs text-slate-500">{qty(batch.quantity, batch.unit)} · {date(batch.production_date)}</div>
       <div className="mt-2"><StatusBadge status={batch.status} /></div>
       <div className="no-print mt-3 flex w-full gap-1.5">
-        <Link to={`/trace/${batch.code}`} className="inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-lg bg-brand-600 text-xs font-medium text-white hover:bg-brand-700"><ExternalLink className="h-3.5 w-3.5" />Mở</Link>
+        <Link to={`/trace/${batch.code}`} className="inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-md bg-brand-800 text-xs font-medium text-white hover:bg-brand-900"><ExternalLink className="h-3.5 w-3.5" />Mở hồ sơ</Link>
         <Button size="sm" variant="outline" title="Tải mã QR" onClick={download}><Download className="h-3.5 w-3.5" /></Button>
       </div>
     </Card>

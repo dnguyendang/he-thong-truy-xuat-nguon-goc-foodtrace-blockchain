@@ -101,25 +101,26 @@ export default function TraceView({ data }) {
       )}
       {batch.expired && !batch.recallSources.length && <Alert tone="warning">Lô hàng đã quá hạn sử dụng ({date(batch.expiry_date)}).</Alert>}
 
-      <nav className="no-print sticky top-0 z-10 -mx-1 flex gap-1 overflow-x-auto rounded-xl border border-slate-200 bg-white/95 p-1 shadow-sm backdrop-blur">
+      <nav className="no-print sticky top-0 z-10 -mx-1 flex gap-1 overflow-x-auto rounded-md border border-stone-200 bg-white/95 p-1 shadow-sm backdrop-blur">
         {SECTIONS.map(([id, l]) => (
-          <a key={id} href={`#${id}`} className="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-brand-50 hover:text-brand-700">{l}</a>
+          <a key={id} href={`#${id}`} className="whitespace-nowrap rounded px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-brand-50 hover:text-brand-800">{l}</a>
         ))}
       </nav>
 
-      <Card id="info" className="scroll-mt-16 overflow-hidden">
+      <Card id="info" className="scroll-mt-16 overflow-hidden border-t-4 border-t-brand-800">
         <div className="grid md:grid-cols-[280px_1fr]">
-          <div className="flex flex-col bg-slate-50">
+          <div className="flex flex-col bg-stone-50">
             <img src={img(batch.display_image)} alt={batch.product_name} className="h-44 w-full flex-1 object-cover" />
             <BatchQr code={batch.code} />
           </div>
           <div className="p-6">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-md bg-slate-900 px-2 py-0.5 font-mono text-sm font-semibold text-white">Lô {batch.code}</span>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-700">Hồ sơ truy xuất lô hàng</p>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <span className="rounded-sm bg-brand-950 px-2 py-0.5 font-mono text-sm font-semibold text-white">Lô {batch.code}</span>
               <StatusBadge status={batch.status} />
-              {batch.status !== 'RECALLED' && <Badge className="bg-emerald-600 text-white"><ShieldCheck className="h-3 w-3" />Nguồn gốc rõ ràng</Badge>}
+              {batch.status !== 'RECALLED' && <Badge className="border border-brand-200 bg-brand-50 text-brand-800"><ShieldCheck className="h-3 w-3" />Có hồ sơ nguồn gốc</Badge>}
             </div>
-            <h1 className="mt-3 text-3xl font-bold text-slate-900">{batch.product_name}</h1>
+            <h1 className="mt-3 text-3xl font-semibold text-ink">{batch.product_name}</h1>
             {batch.note && <p className="mt-2 text-slate-600">{batch.note}</p>}
             <dl className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {info.map(([Icon, k, v]) => (

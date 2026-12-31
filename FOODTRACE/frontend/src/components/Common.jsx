@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Download, ImagePlus, Leaf, Printer } from 'lucide-react';
+import { Download, ImagePlus, Printer } from 'lucide-react';
 import { Area, AreaChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { post, uploadImage } from '../services/api';
 import { useApi } from '../hooks/useApi';
@@ -8,11 +8,16 @@ import { qty } from '../services/format';
 import { Alert, Button, Empty, Field, Input, Loading, Modal, Select, StatusBadge, Textarea, Thumb, useToast } from './ui';
 
 export const Logo = ({ light }) => (
-  <div className="flex items-center gap-2.5">
-    <span className="rounded-xl bg-brand-600 p-2 text-white shadow-sm"><Leaf className="h-5 w-5" /></span>
+  <div className="flex items-center gap-3">
+    <span className={`flex h-10 w-10 items-center justify-center rounded-sm border ${light ? 'border-gold-400/70 bg-brand-900' : 'border-brand-800 bg-brand-800'}`} aria-hidden="true">
+      <svg viewBox="0 0 32 32" className="h-6 w-6">
+        <path d="M16 3.5 26 8v8.2c0 6.1-4.1 10.6-10 12.3C10.1 26.8 6 22.3 6 16.2V8L16 3.5Z" fill="none" stroke="#c4a35a" strokeWidth="1.6" />
+        <path d="M10.5 16.2 14.2 20l7.4-8" fill="none" stroke="#f4f1ea" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
     <div className="leading-tight">
-      <div className={`font-extrabold tracking-wide ${light ? 'text-white' : 'text-slate-900'}`}>FOODTRACE</div>
-      <div className={`text-[11px] ${light ? 'text-brand-200' : 'text-slate-500'}`}>Truy xuất nguồn gốc thực phẩm</div>
+      <div className={`text-[10px] font-semibold uppercase tracking-[0.18em] ${light ? 'text-gold-400' : 'text-brand-700'}`}>Hệ thống truy xuất</div>
+      <div className={`text-lg font-semibold tracking-wide ${light ? 'text-white' : 'text-ink'}`}>FOODTRACE</div>
     </div>
   </div>
 );
@@ -48,7 +53,7 @@ export function ActivityChart({ data }) {
         <Legend wrapperStyle={{ fontSize: 12 }} />
         <Area type="monotone" dataKey="transactions" name="Giao dịch Blockchain" stroke="#6366f1" fill="#6366f1" fillOpacity={0.1} />
         <Area type="monotone" dataKey="shipments" name="Phiếu xuất" stroke="#0284c7" fill="#0284c7" fillOpacity={0.15} />
-        <Area type="monotone" dataKey="batches" name="Lô hàng mới" stroke="#059669" fill="#059669" fillOpacity={0.2} />
+        <Area type="monotone" dataKey="batches" name="Lô hàng mới" stroke="#1f5c40" fill="#1f5c40" fillOpacity={0.16} />
       </AreaChart>
     </ResponsiveContainer>
   );
@@ -74,8 +79,8 @@ export function QrCard({ code, batch }) {
   if (!data) return <Loading />;
   return (
     <div className="flex flex-col items-center text-center">
-      <div className="rounded-2xl border-2 border-brand-700 bg-white p-4">
-        <div className="mb-1 text-xs font-bold tracking-widest text-brand-700">FOODTRACE</div>
+      <div className="rounded-md border border-brand-800 bg-white p-4">
+        <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-800">FOODTRACE</div>
         <img src={data.image} alt={`Mã QR lô ${code}`} className="h-52 w-52" />
         <div className="font-mono text-lg font-bold text-slate-900">{data.code}</div>
         {batch && <div className="text-sm text-slate-600">{batch.product_name}</div>}
@@ -87,7 +92,7 @@ export function QrCard({ code, batch }) {
         <div className="flex flex-wrap justify-center gap-2">
           <a href={data.image} download={`QR-${data.code}.png`} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 px-3 text-xs font-medium hover:bg-slate-50"><Download className="h-3.5 w-3.5" />Tải ảnh</a>
           <Button size="sm" variant="outline" onClick={() => window.print()}><Printer className="h-3.5 w-3.5" />In</Button>
-          <Link to={`/trace/${data.code}`} className="inline-flex h-8 items-center rounded-lg bg-brand-600 px-3 text-xs font-medium text-white hover:bg-brand-700">Mở trang truy xuất</Link>
+          <Link to={`/trace/${data.code}`} className="inline-flex h-8 items-center rounded-md bg-brand-800 px-3 text-xs font-medium text-white hover:bg-brand-900">Mở trang truy xuất</Link>
         </div>
       </div>
     </div>
